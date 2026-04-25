@@ -20,28 +20,15 @@ export default function LoginForm() {
     setMessage('');
 
     try {
-      const response = await fetch('/send.php', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          usernameFilled: username.trim() !== '',
-          passwordFilled: password.trim() !== '',
-          source: 'react-login-demo',
-          timestamp: new Date().toISOString(),
-        }),
+      await new Promise((resolve) => {
+        window.setTimeout(resolve, 400);
       });
 
-      if (!response.ok) {
-        throw new Error('Telegram notification failed');
-      }
-
-      setMessage('Демо-уведомление отправлено. Логин и пароль не пересылаются.');
+      setMessage('Демо-форма обработана локально. Данные никуда не отправляются.');
       setUsername('');
       setPassword('');
     } catch {
-      setMessage('Не удалось отправить демо-уведомление. Проверьте настройки Telegram на сервере.');
+      setMessage('Не удалось обработать демо-форму.');
     } finally {
       setIsSubmitting(false);
     }
@@ -60,6 +47,7 @@ export default function LoginForm() {
             name="name"
             id="username"
             placeholder="Имя пользователя, номер мобильного телефона или электронный ад..."
+            autoComplete="username"
             value={username}
             onChange={(event) => setUsername(event.target.value)}
             required
@@ -70,6 +58,7 @@ export default function LoginForm() {
             name="password"
             id="password"
             placeholder="Пароль"
+            autoComplete="current-password"
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             required
