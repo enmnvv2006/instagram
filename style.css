@@ -1,0 +1,649 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: Roboto, Arial, Helvetica, sans-serif;
+  background: #000709;
+  color: #f4f5f7;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #000709;
+  overflow-x: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.page-shell {
+  display: grid;
+  grid-template-columns: 54.8% 45.2%;
+  min-height: calc(100vh - 96px);
+  border-bottom: 1px solid #2f333b;
+}
+
+.promo-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 650px;
+  padding: 38px 56px 28px;
+  background: #000709;
+  border-right: 1px solid #343842;
+}
+
+.promo-content {
+  width: 100%;
+  max-width: 930px;
+  min-width: 0;
+  text-align: center;
+}
+
+.instagram-mark {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin: 0 0 0 10px;
+  border-radius: 27px;
+  background:
+    radial-gradient(circle at 74% 24%, #ff4fb3 0 6px, transparent 7px),
+    radial-gradient(circle at 30% 104%, #ffd84d 0 24px, transparent 25px),
+    linear-gradient(145deg, #8229ff 4%, #f0169d 42%, #ff6230 70%, #ffdf63 100%);
+}
+
+.instagram-mark::before {
+  position: absolute;
+  inset: 9px;
+  content: "";
+  border: 8px solid #060b0e;
+  border-radius: 23px;
+}
+
+.instagram-mark-lens {
+  position: absolute;
+  inset: 25px;
+  z-index: 1;
+  border: 8px solid #060b0e;
+  border-radius: 50%;
+}
+
+.instagram-mark-dot {
+  display: none;
+}
+
+.promo-title {
+  max-width: 880px;
+  margin: -4px auto 36px;
+  color: #f5f5f7;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 3vw, 50px);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: 0;
+}
+
+.accent-hot {
+  color: #ff4c1c;
+}
+
+.accent-pink {
+  color: #ff19a8;
+}
+
+.stories-stage {
+  position: relative;
+  width: 520px;
+  height: 342px;
+  margin: 0 auto;
+}
+
+.story-card {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow: 0 22px 42px rgb(0 0 0 / 35%);
+}
+
+.story-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-card-left {
+  left: 42px;
+  top: 74px;
+  width: 164px;
+  height: 286px;
+  transform: rotate(-7deg);
+}
+
+.story-card-main {
+  left: 166px;
+  top: 10px;
+  z-index: 3;
+  width: 242px;
+  height: 336px;
+  transform: rotate(0.5deg);
+}
+
+.story-card-right {
+  right: 28px;
+  top: 72px;
+  z-index: 2;
+  width: 164px;
+  height: 276px;
+  transform: rotate(8deg);
+}
+
+.story-line {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 82%);
+}
+
+.story-line-top {
+  top: 24px;
+}
+
+.story-line-bottom {
+  bottom: 24px;
+}
+
+.story-heart {
+  position: absolute;
+  right: 16px;
+  bottom: 8px;
+  color: #fff;
+  font-size: 44px;
+  line-height: 1;
+  text-shadow: 0 3px 12px rgb(0 0 0 / 30%);
+}
+
+.emoji-pill {
+  position: absolute;
+  left: 84px;
+  top: 40px;
+  z-index: 5;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: #141414;
+  font-size: 24px;
+  box-shadow: 0 12px 26px rgb(0 0 0 / 22%);
+  transform: rotate(-9deg);
+}
+
+.green-pill {
+  position: absolute;
+  right: 26px;
+  top: 96px;
+  z-index: 5;
+  min-width: 78px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: #27d653;
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  box-shadow: 0 12px 24px rgb(0 0 0 / 24%);
+}
+
+.gradient-heart {
+  position: absolute;
+  left: 16px;
+  bottom: 76px;
+  z-index: 5;
+  width: 64px;
+  height: 58px;
+  background: linear-gradient(135deg, #ff6b16 5%, #ff0d7f 48%, #b916ff 100%);
+  transform: rotate(-38deg);
+}
+
+.gradient-heart::before,
+.gradient-heart::after {
+  position: absolute;
+  content: "";
+  width: 64px;
+  height: 58px;
+  border-radius: 50%;
+  background: inherit;
+}
+
+.gradient-heart::before {
+  top: -31px;
+  left: 0;
+}
+
+.gradient-heart::after {
+  top: 0;
+  left: 31px;
+}
+
+.profile-ring {
+  position: absolute;
+  right: 22px;
+  bottom: 46px;
+  z-index: 5;
+  width: 78px;
+  height: 78px;
+  padding: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffdb4c, #ff3d4d 46%, #b81aff);
+  box-shadow: 0 12px 24px rgb(0 0 0 / 28%);
+}
+
+.profile-ring img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 4px solid #080d10;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.login-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 650px;
+  padding: 38px clamp(44px, 3.65vw, 72px) 28px;
+  background: #1d1d21;
+}
+
+.form-container {
+  width: 100%;
+  max-width: 756px;
+  min-width: 0;
+  margin-top: 0;
+}
+
+.demo-badge {
+  display: none;
+  align-items: center;
+  min-height: 28px;
+  margin: 0 0 18px;
+  padding: 5px 11px;
+  border: 1px solid #3f4652;
+  border-radius: 999px;
+  color: #aeb4bf;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0;
+  background: #24262b;
+}
+
+.login-title {
+  margin: 0 0 26px;
+  color: #f1f2f5;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.login-form {
+  display: grid;
+  gap: 16px;
+}
+
+.login-input {
+  width: 100%;
+  height: 76px;
+  padding: 0 23px;
+  border: 1px solid #565b66;
+  border-radius: 22px;
+  outline: 0;
+  background: #1f1f23;
+  color: #f4f5f7;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.login-input::placeholder {
+  overflow: hidden;
+  color: #9fa2aa;
+  text-overflow: ellipsis;
+}
+
+.login-input:focus {
+  border-color: #e4e7ee;
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 10%);
+}
+
+.btn-login {
+  width: 100%;
+  height: 58px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #24477f;
+  color: #a1a5ad;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0;
+  cursor: default;
+}
+
+.btn-login:not(:disabled) {
+  background: #1877f2;
+  color: #fff;
+  cursor: pointer;
+}
+
+.form-message {
+  margin: 18px 0 0;
+  color: #b7beca;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.forgot-password {
+  display: block;
+  margin: 30px 0 66px;
+  color: #f4f5f7;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.login-actions {
+  display: grid;
+  gap: 16px;
+}
+
+.facebook-login,
+.create-account {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.facebook-login {
+  border: 1px solid #4c525d;
+  color: #edf0f4;
+}
+
+.facebook-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 14px;
+  color: #1396ff;
+  fill: currentColor;
+}
+
+.create-account {
+  border: 1px solid #1683ff;
+  color: #48a5ff;
+}
+
+.meta-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 28px;
+  color: #f5f5f7;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.meta-mark {
+  width: 34px;
+  height: 22px;
+}
+
+.footer {
+  display: grid;
+  gap: 16px;
+  min-height: 96px;
+  padding: 20px 36px 16px;
+  background: #05090b;
+  color: #a8abb2;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.language-select {
+  max-width: 120px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #a8abb2;
+}
+
+@media (max-width: 1100px) {
+  .page-shell {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .promo-panel {
+    min-height: auto;
+    padding: 42px 24px 22px;
+    border-right: 0;
+    border-bottom: 1px solid #343842;
+  }
+
+  .instagram-mark {
+    margin-inline: auto;
+  }
+
+  .promo-title {
+    margin-bottom: 36px;
+    font-size: clamp(32px, 7vw, 48px);
+    line-height: 1.35;
+  }
+
+  .login-panel {
+    min-height: auto;
+    padding: 38px 22px 54px;
+  }
+
+  .form-container {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .promo-panel {
+    padding-top: 32px;
+  }
+
+  .instagram-mark {
+    width: 76px;
+    height: 76px;
+    border-radius: 22px;
+  }
+
+  .instagram-mark::before {
+    inset: 8px;
+    border-width: 7px;
+    border-radius: 18px;
+  }
+
+  .instagram-mark-lens {
+    inset: 22px;
+    border-width: 7px;
+  }
+
+  .promo-title {
+    margin-top: 18px;
+  }
+
+  .stories-stage {
+    width: 320px;
+    height: 286px;
+  }
+
+  .story-card-left {
+    left: 10px;
+    top: 78px;
+    width: 104px;
+    height: 180px;
+    border-radius: 18px;
+  }
+
+  .story-card-main {
+    left: 88px;
+    top: 26px;
+    width: 150px;
+    height: 228px;
+    border-radius: 20px;
+  }
+
+  .story-card-right {
+    right: 8px;
+    top: 82px;
+    width: 104px;
+    height: 174px;
+    border-radius: 18px;
+  }
+
+  .story-line {
+    left: 12px;
+    right: 12px;
+    height: 3px;
+  }
+
+  .story-line-top {
+    top: 16px;
+  }
+
+  .story-line-bottom {
+    bottom: 16px;
+  }
+
+  .story-heart {
+    right: 10px;
+    font-size: 30px;
+  }
+
+  .emoji-pill {
+    left: 42px;
+    top: 46px;
+    padding: 6px 11px;
+    font-size: 18px;
+  }
+
+  .green-pill {
+    right: 22px;
+    top: 100px;
+    min-width: 52px;
+    padding: 7px 11px;
+    font-size: 17px;
+  }
+
+  .gradient-heart {
+    left: 8px;
+    bottom: 72px;
+    width: 42px;
+    height: 38px;
+  }
+
+  .gradient-heart::before,
+  .gradient-heart::after {
+    width: 42px;
+    height: 38px;
+  }
+
+  .gradient-heart::before {
+    top: -20px;
+  }
+
+  .gradient-heart::after {
+    left: 20px;
+  }
+
+  .profile-ring {
+    right: 16px;
+    bottom: 54px;
+    width: 58px;
+    height: 58px;
+    padding: 4px;
+  }
+
+  .profile-ring img {
+    border-width: 3px;
+  }
+
+  .login-title {
+    font-size: 24px;
+  }
+
+  .login-input {
+    height: 62px;
+    border-radius: 16px;
+    font-size: 16px;
+  }
+
+  .btn-login,
+  .facebook-login,
+  .create-account {
+    min-height: 54px;
+    height: auto;
+    font-size: 17px;
+  }
+
+  .forgot-password {
+    margin: 28px 0 52px;
+    font-size: 18px;
+  }
+
+  .footer {
+    padding-inline: 20px;
+  }
+
+  .footer-links,
+  .footer-bottom {
+    font-size: 13px;
+  }
+}
